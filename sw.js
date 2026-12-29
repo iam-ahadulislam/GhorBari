@@ -1,5 +1,5 @@
 /* অ্যাপের ফাইল ক্যাশ; ডাটা সবসময় সরাসরি সার্ভার থেকে আসে (অন্য ডোমেইনের অনুরোধ ধরা হয় না) */
-var V = 'rent-v1';
+var V = 'rent-v2';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
