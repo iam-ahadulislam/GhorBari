@@ -227,11 +227,18 @@ function rpc(name,args,ok,bad){
   if(LIVE){
     google.script.run.withSuccessHandler(handle).withFailureHandler(function(e){bad({message:(e&&e.message)||String(e)})}).api({fn:name,args:args,token:TOKEN});
   }else if(REMOTE){
-    var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},60000);
-    fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:name,args:args,token:TOKEN}),signal:ctl?ctl.signal:undefined})
-    .then(function(x){return x.text()})
-    .then(function(t){clearTimeout(tm);var r;try{r=JSON.parse(t)}catch(e){return bad({message:'সার্ভার থেকে সঠিক উত্তর আসেনি। Apps Script ডিপ্লয় ঠিক আছে কিনা দেখুন'})}handle(r)})
-    .catch(function(){clearTimeout(tm);bad({message:'ইন্টারনেট বা সার্ভারে সংযোগ হয়নি। আবার চেষ্টা করুন',net:true})});
+    var safe=(name==='authStatus'||name==='getData'||name==='login'),tries=0;
+    (function send(){
+      tries++;
+      var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},60000);
+      fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:name,args:args,token:TOKEN}),signal:ctl?ctl.signal:undefined})
+      .then(function(x){return x.text()})
+      .then(function(t){clearTimeout(tm);var r;try{r=JSON.parse(t)}catch(e){return bad({message:'সার্ভার থেকে সঠিক উত্তর আসেনি। Apps Script ডিপ্লয় ঠিক আছে কিনা দেখুন'})}handle(r)})
+      .catch(function(err){clearTimeout(tm);
+        if(safe&&tries<2)return setTimeout(send,1200);
+        bad({message:'ইন্টারনেট বা সার্ভারে সংযোগ হয়নি। আবার চেষ্টা করুন',net:true,detail:String(err&&err.name||'')+' '+String(err&&err.message||'')});
+      });
+    })();
   }else if(NOCONF){
     bad({message:'config.js ফাইলে Apps Script-এর URL বসানো হয়নি'});
   }else{
@@ -857,7 +864,12 @@ function start(){
     call('getData',[],function(d){D=d;go('home')});
   },function(e){
     var L=$('#lock');L.style.display='flex';
-    L.innerHTML='<div class="box"><h1>সংযোগ হয়নি</h1><p class="sub">'+esc(e.message)+'</p><button class="btn" id="retry">আবার চেষ্টা করুন</button></div>';
+    L.innerHTML='<div class="box"><h1>সংযোগ হয়নি</h1><p class="sub">'+esc(e.message)+'</p>'+(e.detail?'<p class="sub" style="font-size:13px;word-break:break-all">'+esc(e.detail)+'</p>':'')+'<button class="btn" id="retry">আবার চেষ্টা করুন</button><button class="btn" id="clr" style="margin-top:10px;background:#64698a">সংরক্ষিত ফাইল মুছে নতুন করে খুলুন</button></div>';
+    $('#clr').onclick=function(){
+      var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
+      try{sessionStorage.removeItem('tok');localStorage.removeItem('tok')}catch(e){}
+      Promise.all(p).then(function(){location.reload()},function(){location.reload()});
+    };
     $('#retry').onclick=function(){L.style.display='none';L.innerHTML='';start()};
   });
 }
