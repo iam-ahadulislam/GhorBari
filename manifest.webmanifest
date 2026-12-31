@@ -1,11 +1,12 @@
 {
-  "name": "বাড়ি ভাড়া",
-  "short_name": "ভাড়া",
+  {
+  "name": "আহাদ টাওয়ার",
+  "short_name": "আহাদ টাওয়ার"
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0d1442",
-  "theme_color": "#0d1442",
+  "background_color": "#1b7a76",
+  "theme_color": "#1b7a76",
   "lang": "bn",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
