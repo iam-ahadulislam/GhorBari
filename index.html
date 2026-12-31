@@ -5,12 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c4745">
 <title>আহাদ টাওয়ার</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#4338ca;--p2:#3730a3;--p3:#6366f1;--soft:#eef0ff;--bg:#f3f5fb;--card:#fff;--ink:#16192c;--mut:#64698a;--line:#e4e7f3;--red:#dc2626;--redbg:#fee9e9;--ok:#15803d;--okbg:#e3f6ea;--amb:#d97706;--ambbg:#fff3dc;--sh:0 2px 10px rgba(30,36,90,.07);--sh2:0 12px 30px rgba(67,56,202,.28);--inp:#fff;--chipbg:#eceef7;--on:#fff;color-scheme:light}
 :root[data-theme=dark]{--bg:#0e1120;--card:#181c33;--ink:#e8eaf6;--mut:#9ba1c4;--line:#2a2f52;--soft:#262b55;--inp:#10132a;--redbg:#3a1a22;--okbg:#14301f;--ambbg:#3a2b12;--red:#f87171;--ok:#4ade80;--amb:#fbbf24;--p:#818cf8;--p3:#6366f1;--chipbg:#252a4b;--on:#0e1120;--sh:0 2px 10px rgba(0,0,0,.35);color-scheme:dark}
@@ -895,7 +890,7 @@ function home(){
   var occ=D.flats.filter(function(f){return f.name}).length;
   var names=String(s.bname).split(' - ');
   view.innerHTML='<div class="hero"><button class="tg" id="tg" aria-label="থিম">'+ic(isDark()?'sun':'moon')+'</button><div class="top"><div class="logo">'+(s.logo?'<img src="'+esc(s.logo)+'" alt="">':esc(names[0].charAt(0)))+'</div><div><h1>'+names.map(esc).join('<br>')+'</h1><p>'+esc(s.address)+'</p></div></div>'+
-  '<div class="stats"><div class="stat">শুধু বাসা ভাড়া<b>'+tk(rs.got)+'</b></div><div class="stat">ভাড়া বাকি<b>'+tk(rs.due+rs.pending)+'</b></div><div class="stat">ভাড়াটিয়া<b>'+bn(occ)+' জন</b></div><div class="stat">খালি ফ্ল্যাট<b>'+bn(D.flats.length-occ)+'টি</b></div></div>'+
+  '<div class="stats"><div class="stat">'+mname(ym(0))+' এ জমা<b>'+tk(got)+'</b></div><div class="stat">মোট বকেয়া<b>'+tk(due)+'</b></div><div class="stat">ভাড়াটিয়া<b>'+bn(occ)+' জন</b></div><div class="stat">খালি ফ্ল্যাট<b>'+bn(D.flats.length-occ)+'টি</b></div></div></div>'+
   '<div class="search">'+ic('search')+'<input id="q" placeholder="ফ্ল্যাট নাম্বার বা নাম খুঁজুন" value="'+esc(query)+'"></div>'+
   '<div class="tabs">'+[['all','সব'],['due','বকেয়া'],['wait',mname(m).split(' ')[0]+' বাকি'],['paid','পেয়েছি'],['vacant','খালি']].map(function(t){return '<button data-k="'+t[0]+'" class="'+(filter===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+
   '<div class="grid" id="g"></div>'+btnH('','add','plus','নতুন ভাড়াটিয়া যোগ')+btnH('alt','rents','coin','মাসিক ভাড়া ঠিক করুন')+btnH('alt','ord','list','ফ্ল্যাটের ক্রম ঠিক করুন')+'';
@@ -1070,6 +1065,5 @@ function start(){
 }
 start();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
