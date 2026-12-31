@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c4745">
-<title>বাড়ি ভাড়া ম্যানেজার</title>
+<title>আহাদ টাওয়ার</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -343,9 +343,11 @@ function monthCovered(f,m){return paidFor(rentPays(),f,m)}
 function ym(off){var d=new Date();d=new Date(d.getFullYear(),d.getMonth()+(off||0),1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
 function intl(p){var d=en(p).replace(/\D/g,'');return d.indexOf('880')===0?d:d[0]==='0'?'88'+d:d}
 function wa(phone,text){return 'https://wa.me/'+intl(phone)+'?text='+encodeURIComponent(text)}
-function monthOptions(sel){var h='<option value="advance"'+(sel==='advance'?' selected':'')+'>অগ্রিম (আগাম জমা)</option>';for(var i=12;i>=-12;i--){var m=ym(i);h+='<option value="'+m+'"'+(m===sel?' selected':'')+'>'+mname(m)+'</option>'}return h}
+function monthOptions(sel,noAdv){var h=noAdv?'':'<option value="advance"'+(sel==='advance'?' selected':'')+'>অগ্রিম জমা (আয়ে ধরা হবে না)</option>';for(var i=12;i>=-12;i--){var m=ym(i);h+='<option value="'+m+'"'+(m===sel?' selected':'')+'>'+mname(m)+'</option>'}return h}
 /* পরবর্তী রসিদ নম্বর: 001 থেকে শুরু, প্রতিটি অনন্য */
 function nextRcpt(list){var mx=0;list.forEach(function(p){if(/^\d{1,9}$/.test(String(p.receiptNo))){mx=Math.max(mx,Number(p.receiptNo))}});var n=String(mx+1);while(n.length<3)n='0'+n;return n}
+function incomeOf(p){return Math.max(0,Math.min(Number(p.paid)||0,(Number(p.total)||0)-(Number(p.advance)||0)))}
+function advOf(p){return (Number(p.paid)||0)-incomeOf(p)}
 function okPays(){return D.payments.filter(function(p){return p.status==='ok'})}
 function flatBy(n){return D.flats.filter(function(f){return f.flat===n})[0]}
 
@@ -422,6 +424,7 @@ var LOCAL={
   savePayment:function(p){
     var d=store(),f=d.flats.filter(function(x){return x.flat===p.flat})[0],o=JSON.parse(JSON.stringify(p)),now=new Date();
     var dup=d.payments.filter(function(x){return x.id===p.id})[0];if(dup)return{receipt:dup,data:d};
+    if(p.month==='advance'){if(!(p.advance>0))throw new Error('অগ্রিমের টাকার পরিমাণ লিখুন');['rent','current','gas','water','parking','service','other','prevDue'].forEach(function(k){o[k]=0;p[k]=0})}else if(p.advance>0)throw new Error('অগ্রিম আলাদা রসিদে নিন');
     o.total=CHARGES.reduce(function(a,c){return a+p[c[0]]},p.prevDue);
     if(o.paid<=0)throw new Error('জমার টাকা লিখুন');
     if(o.paid>o.total)throw new Error('জমা টাকা মোট টাকার চেয়ে বেশি');
@@ -432,8 +435,11 @@ var LOCAL={
     d.payments.push(o);f.due=Math.max(0,f.due-o.prevDue+o.due);f.rentDue=Math.max(0,(f.rentDue||0)-o.prevRentDue+o.rentDue);f.advance=(f.advance||0)+(+o.advance||0);
     if(p.remember)['name','phone','rent','current','gas','water','parking','service'].forEach(function(k){f[k]=o[k]});
     store(d);return{receipt:o,data:d}},
+  settleAdvance:function(fl,mode){var d=store(),f=d.flats.filter(function(x){return x.flat===fl})[0],adv=Number(f&&f.advance)||0,now=new Date(),r=null;if(!f)throw new Error('ফ্ল্যাট পাওয়া যায়নি');if(adv<=0)throw new Error('এই ফ্ল্যাটে অগ্রিম নেই');
+    if(mode==='income'){r={id:'adv'+now.getTime().toString(36),receiptNo:nextRcpt(d.payments),date:ym(0)+'-'+('0'+now.getDate()).slice(-2)+' '+now.toTimeString().slice(0,5),month:ym(0),span:1,flat:f.flat,name:f.name,phone:f.phone,rent:adv,current:0,gas:0,water:0,parking:0,service:0,other:0,prevDue:0,advance:0,total:adv,paid:adv,due:0,rentPaid:adv,rentDue:0,prevRentDue:0,note:'অগ্রিম সমন্বয় (ফ্ল্যাট ছাড়ার মাস)',status:'ok',whatsapp:'',kind:'adv-use'};d.payments.push(r)}
+    f.advance=0;store(d);return{receipt:r,data:d}},
   cancelPayment:function(id){
-    var d=store(),p=d.payments.filter(function(x){return x.id===id})[0];
+    var d=store(),p=d.payments.filter(function(x){return x.id===id})[0];if(p&&p.kind==='adv-use')throw new Error('অগ্রিম সমন্বয়ের রসিদ বাতিল করা যায় না');
     var last=d.payments.filter(function(x){return x.flat===p.flat&&x.status==='ok'}).pop();
     if(!last||last.id!==id)throw new Error('শুধু এই ফ্ল্যাটের শেষ রসিদটি বাতিল করা যায়');
     p.status='cancelled';var f2=d.flats.filter(function(x){return x.flat===p.flat})[0];f2.due=Math.max(0,f2.due-p.due+p.prevDue);f2.rentDue=Math.max(0,(f2.rentDue||0)-p.rentDue+(p.prevRentDue||0));f2.advance=Math.max(0,(f2.advance||0)-(p.advance||0));store(d);return d}
@@ -530,7 +536,13 @@ function editFlat(f){
     send(o);
   };
   $('#vacate').onclick=function(){
-    ask(f.flat+' খালি করবেন? পুরনো রসিদ থেকে যাবে।'+(f.due>0?' বকেয়া '+tk(f.due)+' মুছে যাবে।':'')+(f.advance>0?' অগ্রিম '+tk(f.advance)+' এর হিসাবও মুছে যাবে।':''),'খালি করুন',function(){send({flat:f.flat,name:'',phone:'',note:'',rent:f.rent,current:f.current,gas:f.gas,water:f.water,parking:f.parking,service:f.service,due:0,advance:0})});
+    var vac={flat:f.flat,name:'',phone:'',note:'',rent:f.rent,current:f.current,gas:f.gas,water:f.water,parking:f.parking,service:f.service,due:0,advance:0};
+    var base=f.flat+' খালি করবেন? পুরনো রসিদ থেকে যাবে।'+(f.due>0?' বকেয়া '+tk(f.due)+' মুছে যাবে।':'');
+    if(!(f.advance>0))return ask(base,'খালি করুন',function(){send(vac)});
+    var m=openModal('<p>'+esc(base)+'</p><p>এই ভাড়াটিয়ার অগ্রিম জমা আছে <b>'+tk(f.advance)+'</b>। এটি কীভাবে ধরবেন?</p><button class="btn" data-i>'+esc(mname(ym(0)))+' মাসের আয় ধরুন, রসিদ কাটুন</button><button class="btn alt" data-r>ফেরত দেওয়া হয়েছে (আয়ে ধরা হবে না)</button><button class="btn alt" data-n>না, থাক</button>');
+    m.querySelector('[data-n]').onclick=function(){m.remove()};
+    function go2(mode){m.remove();call('settleAdvance',[f.flat,mode],function(r){D=r.data;call('saveFlat',[vac],function(d){D=d;if(r.receipt){toast('অগ্রিম আয়ে ধরা হয়েছে');receipt(r.receipt)}else go('home')})})}
+    m.querySelector('[data-i]').onclick=function(){go2('income')};m.querySelector('[data-r]').onclick=function(){go2('refund')};
   };
   if($('#delflat'))$('#delflat').onclick=function(){
     ask('ফ্ল্যাট '+f.flat+' মুছে ফেলবেন?'+(f.name?' ভাড়াটিয়া '+f.name+' এর তথ্যও মুছে যাবে।':'')+(f.due>0?' বকেয়া '+tk(f.due)+' আর থাকবে না।':'')+' আগের রসিদ রিপোর্টে থেকে যাবে।','মুছে ফেলুন',function(){
@@ -557,14 +569,15 @@ function pay(f){
   var L=coveredThrough(f),start=L?addM(L,1):ym(0);
   if(start<ym(-12))start=ym(-12);if(start>ym(12))start=ym(12);
   var gap=[];if(L){for(var g=addM(L,1);g<=ym(0);g=addM(g,1))gap.push(g)}
-  view.innerHTML='<h1>ফ্ল্যাট '+esc(f.flat)+' — রসিদ</h1><button class="btn alt" id="edit">'+ic('edit')+'তথ্য এডিট</button><button class="btn alt" id="hist">'+ic('list')+'আগের রসিদ</button>'+
+  view.innerHTML='<h1>ফ্ল্যাট '+esc(f.flat)+' — রসিদ</h1><button class="btn alt" id="edit">'+ic('edit')+'তথ্য এডিট</button><button class="btn alt" id="hist">'+ic('list')+'আগের রসিদ</button><button class="btn alt" id="advgo">'+ic('plus')+'অগ্রিম টাকা নিন (আলাদা রসিদ)</button>'+
   field('name','নাম',f.name)+field('phone','মোবাইল',f.phone,'tel')+
   (f.advance>0?'<div class="card">অগ্রিম জমা আছে: <b class="pos">'+tk(f.advance)+'</b></div>':'')+
   (gap.length>=2?'<div class="card">ভাড়া বাকি: <b class="neg">'+gap.map(function(g){return MONTHS[+g.slice(5)-1]}).join(', ')+'</b></div>':'')+
   '<label for="month">কোন মাসের ভাড়া</label><select id="month">'+monthOptions(start)+'</select>'+
   '<div id="spanBox"><label>কয়টি মাসের ভাড়া নিচ্ছেন</label><div class="seg" id="seg"><button type="button" data-n="1" class="on">১ মাস</button><button type="button" data-n="2">২ মাস</button><button type="button" data-n="3">৩ মাস</button></div></div><div id="warn"></div>'+
-  CHARGES.map(function(c){return money(c[0],c[0]==='rent'?c[1]+'<small>নির্ধারিত '+tk(f.rent)+'</small>':c[1],c[0]==='advance'?0:f[c[0]])}).join('')+
-  money('prevDue','আগের বকেয়া',f.due)+
+  '<div id="advNote" class="card" style="display:none">অগ্রিমের টাকা আয়ে যোগ হবে না। ভাড়াটিয়া ফ্ল্যাট ছাড়লে সেই মাসের ভাড়া হিসেবে ধরা হবে।</div><div id="advBox" style="display:none">'+money('advance','অগ্রিমের টাকা',0)+'</div><div id="chBox">'+
+  CHARGES.filter(function(c){return c[0]!=='advance'}).map(function(c){return money(c[0],c[0]==='rent'?c[1]+'<small>নির্ধারিত '+tk(f.rent)+'</small>':c[1],f[c[0]])}).join('')+
+  money('prevDue','আগের বকেয়া',f.due)+'</div>'+
   '<div class="card row"><span>মোট</span><span class="big" id="total"></span></div>'+
   money('paid','আজ জমা দিলেন',0)+'<div class="row"><span>বাকি থাকবে</span><b id="left"></b></div>'+
   field('note','মন্তব্য (প্রয়োজন হলে)','')+
@@ -575,7 +588,7 @@ function pay(f){
   function calc(){var t=total();if(!touched)$('#paid').value=t;$('#total').textContent=tk(t);$('#left').textContent=tk(Math.max(0,t-num($('#paid').value)))}
   function monthChange(){
     var v=$('#month').value,adv=v==='advance';
-    $('#spanBox').style.display=adv?'none':'block';
+    $('#spanBox').style.display=adv?'none':'block';$('#chBox').style.display=adv?'none':'block';$('#advBox').style.display=adv?'block':'none';$('#advNote').style.display=adv?'block':'none';
     view.querySelectorAll('#seg button').forEach(function(b){b.className=+b.dataset.n===n?'on':''});
     touched=false;
     if(adv){
@@ -593,6 +606,7 @@ function pay(f){
   view.querySelectorAll('.money input').forEach(function(i){i.oninput=function(){if(i.id==='paid')touched=true;calc()}});
   view.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){n=+b.dataset.n;monthChange()}});
   $('#month').onchange=monthChange;monthChange();
+  $('#advgo').onclick=function(){$('#month').value='advance';monthChange();$('#advance').scrollIntoView({block:'center'});$('#advance').focus()};
   $('#edit').onclick=function(){editFlat(f)};$('#hist').onclick=function(){history(f)};
   $('#back').onclick=function(){go('home')};
   $('#save').onclick=function(){
@@ -693,7 +707,7 @@ function painter(logo){
 function drawReceipt(p,logo){
   var P=painter(logo);P.head(true);
   if(p.status==='cancelled')P.banner('*** বাতিল রসিদ ***',26);
-  P.banner('ভাড়ার রসিদ',24);
+  P.banner(p.kind==='adv-use'?'অগ্রিম সমন্বয় রসিদ':p.month==='advance'?'অগ্রিম জমার রসিদ':'ভাড়ার রসিদ',24);
   P.rowL('রসিদ নং',p.receiptNo,20,true);P.rowL('তারিখ',bn(p.date),20);P.flatBox('ফ্ল্যাট',p.flat,28);
   P.rowL('নাম',p.name,21);P.rowL('মোবাইল',p.phone,21);P.rowL(p.month==='advance'?'ধরন':'ভাড়ার মাস',pMonthLabel(p),21,true);
   P.ornament();
@@ -701,6 +715,7 @@ function drawReceipt(p,logo){
   if(p.prevDue>0)P.rowL('আগের বকেয়া',tk(p.prevDue),22);
   P.rule();
   P.rowL('মোট',tk(p.total),24,true);P.band('পরিশোধ',tk(p.paid),28);P.rowL('বাকি',tk(p.due),24,true);
+  if(p.month==='advance')P.center('এই টাকা অগ্রিম হিসেবে জমা থাকবে, আয়ে ধরা হয়নি',18);
   if(p.note)P.center(p.note,20);
   P.ornament();P.center(D.settings.footer,21,true);
   P.foot(String(D.settings.bname).split(' - ')[0].toUpperCase()+'|FLAT:'+p.flat+'|RCPT:'+p.receiptNo+'|MONTH:'+p.month+'|PAID:'+p.paid+'|DUE:'+p.due);
@@ -789,10 +804,10 @@ function showPrintable(title,draw,file){
 function receipt(p){
   showPrintable('রসিদ — '+p.flat,function(logo){return drawReceipt(p,logo)},'receipt-'+p.receiptNo);
   if(p.status!=='ok')return;
-  var text='ধন্যবাদ '+p.name+'। ফ্ল্যাট '+p.flat+' এর '+(p.month==='advance'?'অগ্রিম টাকা':pMonthLabel(p)+' মাসের ভাড়া')+' গ্রহণ করা হয়েছে।\nপরিশোধ: '+tk(p.paid)+'\nবাকি: '+tk(p.due)+'\nরসিদ নং: '+p.receiptNo+'\n— '+D.settings.bname;
+  var text='ধন্যবাদ '+p.name+'। ফ্ল্যাট '+p.flat+' এর '+(p.month==='advance'?'অগ্রিম টাকা':p.kind==='adv-use'?pMonthLabel(p)+' মাসের ভাড়া (অগ্রিম থেকে সমন্বয়)':pMonthLabel(p)+' মাসের ভাড়া')+' গ্রহণ করা হয়েছে।\nপরিশোধ: '+tk(p.paid)+'\nবাকি: '+tk(p.due)+'\nরসিদ নং: '+p.receiptNo+'\n— '+D.settings.bname;
   var h=p.phone?'<a class="btn alt" target="_blank" href="'+esc(wa(p.phone,text))+'">WhatsApp-এ পাঠান</a>':'';
-  $('#extra').insertAdjacentHTML('afterbegin',h+'<button class="btn red" id="cancel">ভুল হয়েছে — রসিদ বাতিল</button>');
-  $('#cancel').onclick=function(){ask('রসিদটি বাতিল করবেন?','বাতিল করুন',function(){call('cancelPayment',[p.id],function(d){D=d;go('home')})})};
+  $('#extra').insertAdjacentHTML('afterbegin',h+(p.kind==='adv-use'?'':'<button class="btn red" id="cancel">ভুল হয়েছে — রসিদ বাতিল</button>'));
+  if($('#cancel'))$('#cancel').onclick=function(){ask('রসিদটি বাতিল করবেন?','বাতিল করুন',function(){call('cancelPayment',[p.id],function(d){D=d;go('home')})})};
 }
 
 /* ---------- ভাড়া নির্ধারণ ---------- */
@@ -940,17 +955,19 @@ function report(m){
   var rs=rentSummary(m),rented=D.flats.filter(function(f){return f.name});
   var unpaid=rented.filter(function(f){return !paidFor(pays,f,rs.rm)});
   var dues=D.flats.filter(function(f){return f.due>0});
-  var series=[];for(var i=5;i>=0;i--){var k=ym(-i);series.push([k,sum(pays.filter(function(p){return p.date.slice(0,7)===k}),'paid')])}
+  var inc=function(a){return a.reduce(function(t,p){return t+incomeOf(p)},0)},advIn=got.reduce(function(t,p){return t+advOf(p)},0);
+  var series=[];for(var i=5;i>=0;i--){var k=ym(-i);series.push([k,inc(pays.filter(function(p){return p.date.slice(0,7)===k}))])}
   var mx=Math.max.apply(null,series.map(function(x){return x[1]}).concat([1]));
-  view.innerHTML='<h1>মাসিক রিপোর্ট</h1><select id="m">'+monthOptions(m)+'</select>'+
-  '<div class="card"><div class="lbl">'+mname(m)+' মাসে মোট জমা</div><div class="big">'+tk(sum(got,'paid'))+'</div><div class="lbl">'+bn(got.length)+'টি রসিদ</div></div>'+
+  view.innerHTML='<h1>মাসিক রিপোর্ট</h1><select id="m">'+monthOptions(m,1)+'</select>'+
+  '<div class="card"><div class="lbl">'+mname(m)+' মাসে মোট আয় (অগ্রিম বাদে)</div><div class="big">'+tk(inc(got))+'</div><div class="lbl">'+bn(got.length)+'টি রসিদ</div></div>'+
+  (advIn>0?'<div class="card"><div class="lbl">এই মাসে অগ্রিম জমা নেওয়া হয়েছে (আয়ে ধরা হয়নি)</div><div class="big" style="font-size:25px">'+tk(advIn)+'</div></div>':'')+
   '<div class="two"><div class="card"><div class="lbl">শুধু বাসা ভাড়া</div><div class="big pos" style="font-size:25px">'+tk(rs.got)+'</div></div><div class="card"><div class="lbl">ভাড়া বাকি</div><div class="big" style="font-size:25px;color:var(--red)">'+tk(rs.due+rs.pending)+'</div></div></div>'+
   btnH('','slip','print','বাসা ভাড়ার হিসাব প্রিন্ট করুন')+
   '<h2>অগ্রিম জমা</h2><div class="card"><div class="lbl">মোট অগ্রিম</div><div class="big pos" style="font-size:25px">'+tk(D.flats.reduce(function(t,f){return t+Number(f.advance||0)},0))+'</div>'+D.flats.filter(function(f){return f.advance>0}).map(function(f){return '<div class="row"><span><b>'+esc(f.flat)+'</b> '+esc(f.name)+'</span><b class="pos">'+tk(f.advance)+'</b></div>'}).join('')+'</div>'+
-  '<h2>শেষ ৬ মাসের কালেকশন</h2><div class="card"><div class="bars">'+series.map(function(x){return '<div><em>'+(x[1]?bn(Math.round(x[1]/1000))+'k':'')+'</em><i style="height:'+Math.max(2,Math.round(x[1]/mx*110))+'px"></i><span>'+MONTHS[+x[0].slice(5)-1].slice(0,3)+'</span></div>'}).join('')+'</div></div>'+
+  '<h2>শেষ ৬ মাসের আয়</h2><div class="card"><div class="bars">'+series.map(function(x){return '<div><em>'+(x[1]?bn(Math.round(x[1]/1000))+'k':'')+'</em><i style="height:'+Math.max(2,Math.round(x[1]/mx*110))+'px"></i><span>'+MONTHS[+x[0].slice(5)-1].slice(0,3)+'</span></div>'}).join('')+'</div></div>'+
   '<h2>বকেয়া ('+bn(dues.length)+' জন) · মোট '+tk(sum(D.flats,'due'))+'</h2><div class="card">'+(dues.map(function(f){return '<div class="row"><div><b>'+esc(f.flat)+'</b> '+esc(f.name)+'<small class="neg">বকেয়া '+tk(f.due)+'</small></div>'+(f.phone?'<a class="btn sm alt" target="_blank" href="'+esc(wa(f.phone,'আসসালামু আলাইকুম '+f.name+'। ফ্ল্যাট '+f.flat+' এর '+tk(f.due)+' বকেয়া আছে। অনুগ্রহ করে পরিশোধ করুন। ধন্যবাদ।\n— '+D.settings.bname))+'">'+ic('msg')+'স্মরণ</a>':'')+'</div>'}).join('')||'কোনো বকেয়া নেই')+'</div>'+
   '<h2>'+mname(rs.rm)+' এর ভাড়ার রসিদ নেই ('+bn(unpaid.length)+')</h2><div class="card">'+(unpaid.map(function(f){return '<div class="row tap" data-f="'+esc(f.flat)+'"><b>'+esc(f.flat)+'</b><span>'+esc(f.name)+'</span><b class="neg">'+tk(f.rent)+'</b></div>'}).join('')||'সবার রসিদ কাটা হয়েছে')+'</div>'+
-  '<h2>এই মাসের জমা</h2><div class="card">'+(got.slice().reverse().map(function(p){return '<div class="row tap" data-id="'+esc(p.id)+'"><div><b>'+esc(p.flat)+'</b> '+esc(p.name)+'<small>'+bn(p.date)+'</small></div><b class="pos">'+tk(p.paid)+'</b></div>'}).join('')||'কোনো জমা নেই')+'</div>'+
+  '<h2>এই মাসের জমা</h2><div class="card">'+(got.slice().reverse().map(function(p){return '<div class="row tap" data-id="'+esc(p.id)+'"><div><b>'+esc(p.flat)+'</b> '+esc(p.name)+'<small>'+bn(p.date)+(p.month==='advance'?' · অগ্রিম জমা, আয়ে ধরা হয়নি':p.kind==='adv-use'?' · অগ্রিম থেকে সমন্বয়':'')+'</small></div><b class="pos">'+tk(p.paid)+'</b></div>'}).join('')||'কোনো জমা নেই')+'</div>'+
   '<h2>ডাটা ব্যাকআপ</h2><div class="card">'+btnH('alt','csv1','dl','সব রসিদ (Excel)')+btnH('alt','csv2','dl','ভাড়াটিয়ার তালিকা (Excel)')+'</div>';
   $('#m').onchange=function(){report(this.value)};
   $('#slip').onclick=function(){showPrintable('ভাড়ার হিসাব — '+mname(m),function(logo){return drawSummary(m,logo)},'rent-'+m)};
