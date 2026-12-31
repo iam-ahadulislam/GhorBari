@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1442">
+<meta name="theme-color" content="#0c4745">
 <title>বাড়ি ভাড়া ম্যানেজার</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -167,6 +167,149 @@ nav button.on:after{content:"";position:absolute;top:0;left:50%;width:22px;heigh
 .ordb button{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--p);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ordb button svg{width:22px;height:22px}.ordb button:active{background:var(--soft)}.ordb button:disabled{opacity:.28;cursor:default}
 @media (max-width:360px){.ordb{gap:4px}.ordb button{width:40px;height:44px}.ordn small{max-width:84px}}
+</style>
+<style id="skin2">
+/* ===== নতুন নকশা: গাঢ় টিল + উষ্ণ আইভরি (শুধু উপস্থাপনা) ===== */
+:root{--p:#0f5c5a;--p2:#0a4644;--p3:#1b7a76;--soft:#e2efec;--bg:#f6f1e6;--card:#fffdf8;--inp:#fffefb;--ink:#1c2a29;--mut:#556560;--line:#ddd3bd;--line2:#c9bda2;
+--red:#b3261e;--redbg:#fbe8e5;--ok:#1d7a45;--okbg:#e3f3e8;--amb:#9a5b06;--ambbg:#fbefd5;--chipbg:#ece5d3;--on:#fff;--onp:#fff;
+--gold:#a9792a;--gold2:#c9a35a;--navy:#0b3f3d;--hero1:#0c4745;--hero2:#136763;
+--sh:0 1px 2px rgba(40,34,18,.06),0 6px 18px -8px rgba(40,34,18,.16);--sh2:0 18px 36px -18px rgba(8,50,48,.55);
+--glass:rgba(255,253,248,.72);--glassb:rgba(255,255,255,.55);--scrim:rgba(10,30,29,.42);color-scheme:light}
+:root[data-theme=dark]{--p:#63c7bf;--p2:#4fb3ac;--p3:#7fd6cf;--soft:#18352f;--bg:#0b1615;--card:#122322;--inp:#0d1a19;--ink:#e8f1ef;--mut:#9db5b0;--line:#24403d;--line2:#33524e;
+--red:#f28b82;--redbg:#34191a;--ok:#6fd592;--okbg:#12301f;--amb:#f2c15a;--ambbg:#35280f;--chipbg:#1d3633;--on:#0b1615;--onp:#06201f;
+--gold:#d7b46a;--gold2:#e7cc8f;--navy:#0a2a29;--hero1:#0b2f2d;--hero2:#124744;
+--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px -10px rgba(0,0,0,.6);--sh2:0 18px 36px -18px rgba(0,0,0,.7);
+--glass:rgba(18,35,34,.72);--glassb:rgba(255,255,255,.08);--scrim:rgba(0,8,8,.6);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--p:#63c7bf;--p2:#4fb3ac;--p3:#7fd6cf;--soft:#18352f;--bg:#0b1615;--card:#122322;--inp:#0d1a19;--ink:#e8f1ef;--mut:#9db5b0;--line:#24403d;--line2:#33524e;
+--red:#f28b82;--redbg:#34191a;--ok:#6fd592;--okbg:#12301f;--amb:#f2c15a;--ambbg:#35280f;--chipbg:#1d3633;--on:#0b1615;--onp:#06201f;
+--gold:#d7b46a;--gold2:#e7cc8f;--navy:#0a2a29;--hero1:#0b2f2d;--hero2:#124744;
+--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px -10px rgba(0,0,0,.6);--sh2:0 18px 36px -18px rgba(0,0,0,.7);
+--glass:rgba(18,35,34,.72);--glassb:rgba(255,255,255,.08);--scrim:rgba(0,8,8,.6);color-scheme:dark}}
+
+html,body,button,input,select,textarea{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+body{font-size:19px;line-height:1.55;letter-spacing:0;background:var(--bg);background-image:none;color:var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:680px;padding:16px 16px 132px}
+h1{font-size:27px;font-weight:700;letter-spacing:0;line-height:1.3}
+h2{font-size:21px;font-weight:700;margin:30px 0 12px}
+h2:before{width:6px;height:22px;border-radius:3px;background:var(--p)}
+.hint{font-size:17px;line-height:1.6}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+
+/* হিরো ও সারাংশ কার্ড */
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));border:1px solid #ffffff1c;border-radius:26px;padding:22px 20px 26px;box-shadow:var(--sh2);color:#fff}
+.hero:before{display:none}
+.hero:after{height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.hero h1{font-size:24px;color:#fff}.hero p{font-size:16px;opacity:.92;line-height:1.5}
+.logo{width:64px;height:64px;border-radius:18px;background:#fffdf8;border:2px solid var(--gold2);box-shadow:none;color:var(--p)}
+.logo img{background:#fffdf8}
+.tg{width:46px;height:46px;background:#ffffff22;border:1px solid #ffffff55;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s}
+.tg:hover{background:#ffffff38}
+.stats{gap:12px;margin-top:20px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:13px 14px;font-size:16px;line-height:1.35;backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.stat b{font-size:26px;margin-top:4px;line-height:1.2;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* খোঁজা ও ফিল্টার */
+.search{margin-top:18px}.search svg{left:16px;width:22px;height:22px}
+.search input{padding-left:50px;min-height:58px;border-radius:16px;border:1.5px solid var(--line2);box-shadow:var(--sh)}
+.tabs{gap:10px;padding:14px 0 6px}
+.tabs button{min-height:48px;padding:9px 20px;font-size:18px;font-weight:600;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);transition:background .15s,color .15s,transform .1s}
+.tabs button:hover{background:var(--soft)}
+.tabs button:active{transform:scale(.97)}
+.tabs button.on,:root[data-theme=dark] .tabs button.on{background:var(--p);border-color:var(--p);color:var(--onp);box-shadow:var(--sh)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button.on{background:var(--p);border-color:var(--p);color:var(--onp)}}
+
+/* ফ্ল্যাটের প্লেট */
+.grid{gap:14px;margin-top:10px}
+.flat{--g1:var(--mut);--g2:var(--mut);padding:16px 16px 16px 20px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--sh);transition:transform .12s,box-shadow .15s,border-color .15s}
+.flat:hover{box-shadow:0 10px 24px -12px rgba(30,40,30,.35)}
+.flat:before{width:7px;background:var(--st,var(--line2))}
+.flat.paid{--st:var(--ok);--g1:var(--ok);--g2:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.flat.due,.flat.wait{--st:var(--red);--g1:var(--red);--g2:var(--red);background:var(--redbg);border-color:var(--red)}
+.flat.vacant{--st:var(--line2);background:var(--card);border-color:var(--line)}
+.flat .no{min-width:66px;height:50px;border-radius:14px;font-size:27px;font-weight:700;letter-spacing:1px;color:var(--on);background:var(--g1);border:0;text-shadow:none;box-shadow:none}
+.flat.vacant .no{background:var(--chipbg);color:var(--mut)}
+.flat .nm{font-size:18px;font-weight:600;margin:12px 0 10px}
+.flat.vacant .nm{color:var(--mut)}
+.chip{font-size:15px;font-weight:700;padding:4px 13px;border-radius:999px;letter-spacing:0}
+.chip.paid{background:var(--ok);color:var(--on)}.chip.due,.chip.wait{background:var(--red);color:var(--on)}
+
+/* ফর্ম */
+label{font-size:18px;font-weight:600;margin-top:18px}
+input,textarea,select{min-height:56px;font-size:20px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line2);background:var(--inp)}
+input:focus,textarea:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 22%,transparent)}
+.money{border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh);padding:10px 10px 10px 18px}
+.money label small{font-size:15px}.money input{font-size:21px;width:150px}
+.chk input,.chips input{accent-color:var(--p)}
+.chips label{font-size:17px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line2)}
+
+/* বোতাম */
+.btn{min-height:58px;font-size:20px;font-weight:700;letter-spacing:0;border-radius:16px;border:1.5px solid var(--p2);background:var(--p);color:var(--onp);box-shadow:0 8px 16px -10px rgba(8,50,48,.7);transition:transform .1s,background .15s,box-shadow .15s}
+:root[data-theme=dark] .btn{background:var(--p);border-color:var(--p);color:var(--onp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--p);border-color:var(--p);color:var(--onp)}}
+.btn:hover{background:var(--p2)}
+:root[data-theme=dark] .btn:hover{background:var(--p3)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--card);color:var(--p);border:1.5px solid var(--p);box-shadow:none}
+.btn.alt:hover{background:var(--soft)}
+.btn.red{background:var(--card);color:var(--red);border:1.5px solid var(--red)}
+.btn.red:hover{background:var(--redbg)}
+.btn.sm{min-height:44px;padding:9px 16px;font-size:17px;border-radius:12px}
+.btn svg{width:1.25em;height:1.25em}
+
+/* কার্ড, সারি */
+.card{border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh);padding:18px;background:var(--card)}
+.card .lbl{font-size:17px}.big{font-size:34px;font-variant-numeric:tabular-nums}
+.row{padding:13px 0;font-size:19px;border-bottom:1px solid var(--line)}.row small{font-size:16px}
+.row.tap:hover{background:var(--soft)}
+.neg{color:var(--red)!important}.pos{color:var(--ok)!important}
+.bars i{background:var(--p);border-radius:8px 8px 3px 3px}
+.bars span{font-size:14px}.bars em{font-size:13px}
+.seg button{min-height:52px;font-size:19px;border-radius:14px;border:1.5px solid var(--line2);color:var(--ink)}
+.seg button.on,:root[data-theme=dark] .seg button.on{background:var(--p);border-color:var(--p);color:var(--onp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button.on{background:var(--p);border-color:var(--p);color:var(--onp)}}
+.mini button{min-height:46px;font-size:17px;border:1.5px solid var(--line2);color:var(--p)}
+.ordr{border-radius:16px}.ordr.moved{border-color:var(--gold)}
+.ordb button{width:50px;height:50px}
+
+/* ভাসমান নেভিগেশন (গ্লাস) */
+nav{max-width:560px;padding:7px;border-radius:26px;background:var(--glass);border:1px solid var(--glassb);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 16px 36px -14px rgba(8,40,38,.45)}
+nav button{min-height:64px;font-size:15px;font-weight:600;border-radius:20px;color:var(--mut);transition:background .15s,color .15s}
+nav button svg{width:26px;height:26px}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--soft);color:var(--p);font-weight:700}
+nav button.on:after{background:var(--gold);height:3px}
+
+/* মডাল ও পপআপ (গ্লাস) */
+.modal{background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal .sheet{background:var(--glass);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--glassb);border-top:3px solid var(--p);border-radius:26px 26px 0 0;box-shadow:0 -18px 44px -20px rgba(0,0,0,.45);padding:22px 18px 26px}
+.modal p{font-size:20px;line-height:1.55}
+.pv{background:var(--soft);border-radius:14px}
+#rimg{border-radius:4px;box-shadow:0 14px 30px -14px rgba(8,40,38,.5)}
+#busy{background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:21px}
+#toast{background:var(--navy);color:#fff;border:1px solid #ffffff22;border-radius:14px;font-size:18px;padding:14px 24px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+
+/* লগইন */
+#lock{background:linear-gradient(160deg,var(--hero1),var(--hero2))}
+#lock .box{background:var(--glass);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--glassb);border-top:5px solid var(--gold);border-radius:26px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);padding:30px 24px}
+#lock .box h1{font-size:28px}
+#lock input{font-size:20px}
+.note,.ver{font-size:15px}
+
+/* ট্যাবলেট ও ডেস্কটপ */
+@media (min-width:700px){
+  main{max-width:980px;padding:24px 28px 140px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:28px 28px 30px}
+  .modal{align-items:center}
+  .modal .sheet{border-radius:26px;max-height:88vh;border-top-width:1px;box-shadow:0 30px 70px -26px rgba(0,0,0,.55)}
+  .btn{max-width:640px;margin-left:auto;margin-right:auto}
+  .btn.sm{max-width:none}
+}
+@media (min-width:1050px){main{max-width:1120px}.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:360px){body{font-size:18px}.flat .no{min-width:58px;font-size:24px}.stat b{font-size:22px}nav button{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style id="page"></style>
 </head>
@@ -366,7 +509,7 @@ function makePdf(canvas,mm){
 }
 function themePref(){try{return localStorage.getItem('theme')||'auto'}catch(e){return 'auto'}}
 function applyTheme(t){var r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
-  var dk=isDark();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#0e1120':'#4338ca'}
+  var dk=isDark();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#0b1615':'#0c4745'}
 function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 function setTheme(t){try{localStorage.setItem('theme',t)}catch(e){}applyTheme(t)}
 applyTheme(themePref());
@@ -480,9 +623,10 @@ function nowStamp(){
 }
 function painter(logo){
   var s=D.settings,W=s.paper==='80'?576:384,c=document.createElement('canvas');
-  c.width=W;c.height=4000;var x=c.getContext('2d'),y=10,F="'Noto Sans Bengali',sans-serif";
+  c.width=W;c.height=4000;var x=c.getContext('2d'),y=60,F="'Noto Sans Bengali',sans-serif";
   x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#000';x.textBaseline='top';
   function font(size,b){x.font=(b?'700 ':'400 ')+size+'px '+F}
+  function mid(t,px,cy){x.textBaseline='alphabetic';var r=x.measureText('ফ্ল্যাট ভাড়ার পরিশোধ ৳১০ AQ'),a=r.actualBoundingBoxAscent||0,d=r.actualBoundingBoxDescent||0;x.fillText(t,px,cy+(a-d)/2);x.textBaseline='top'}
   function wrap(t,w){var out=[],line='';String(t).split(/\s+/).forEach(function(word){
     var test=line?line+' '+word:word;
     if(x.measureText(test).width<=w){line=test;return}
@@ -495,36 +639,70 @@ function painter(logo){
       if(x.measureText(a).width+vw+24>W-2*M){x.textAlign='left';x.fillText(a,M,y);y+=size*1.45;x.textAlign='right';wrap(v,W-2*M).forEach(function(l){x.fillText(l,W-M,y);y+=size*1.45});return}
       x.fillText(v,W-M,y);x.textAlign='left';x.fillText(a,M,y);y+=size*1.5},
     cols:function(a,b1,b2,size,b){font(size,b);x.textAlign='left';x.fillText(a,M,y);x.textAlign='right';x.fillText(b1,W*.62,y);x.fillText(b2,W-M,y);y+=size*1.5},
+    ornament:function(){y+=8;var cx=W/2;x.fillRect(M,y+6,cx-22-M,2);x.fillRect(cx+22,y+6,W-M-(cx+22),2);
+      x.fillRect(cx-16,y+6,6,2);x.fillRect(cx+10,y+6,6,2);
+      x.save();x.translate(cx,y+7);x.rotate(Math.PI/4);x.fillRect(-5,-5,10,10);x.restore();
+      [M-1,W-M-3].forEach(function(px){x.beginPath();x.arc(px+2,y+7,3.5,0,6.3);x.fill()});
+      [cx-30,cx+30].forEach(function(px){x.beginPath();x.arc(px,y+7,2.2,0,6.3);x.fill()});y+=26},
+    banner:function(t,size){font(size,true);var h=Math.round(size*2);x.fillRect(M,y,W-2*M,h);x.fillStyle='#fff';x.strokeStyle='#fff';x.lineWidth=1.2;x.strokeRect(M+4,y+4,W-2*M-8,h-8);x.textAlign='center';
+      mid(t,W/2,y+h/2);x.fillStyle='#000';x.strokeStyle='#000';y+=h+18},
+    band:function(a,v,size){font(size,true);var h=Math.round(size*2);x.fillRect(M,y,W-2*M,h);x.fillStyle='#fff';
+      x.textAlign='left';mid(a,M+16,y+h/2);x.textAlign='right';mid(v,W-M-16,y+h/2);x.fillStyle='#000';y+=h+10},
+    rowL:function(a,v,size,b){font(size,b);var aw=x.measureText(a).width,vw=x.measureText(v).width;
+      if(aw+vw+34>W-2*M){return P.row(a,v,size,b)}
+      x.textAlign='left';x.fillText(a,M,y);x.textAlign='right';x.fillText(v,W-M,y);
+      for(var d=M+aw+10;d<W-M-vw-10;d+=7)x.fillRect(Math.round(d),y+size*1.02,2,2);
+      y+=size*1.55},
+    flatBox:function(a,v,size){font(size,true);var vw=x.measureText(v).width,bw=Math.max(vw+40,size*2.6),bh=Math.round(size*2);
+      x.lineWidth=3;x.strokeRect(W-M-bw,y+1.5,bw,bh-3);x.lineWidth=1;x.strokeRect(W-M-bw+6,y+7.5,bw-12,bh-15);x.textAlign='center';mid(v,W-M-bw/2,y+bh/2);
+      font(20,false);x.textAlign='left';mid(a,M,y+bh/2);y+=bh+10},
+    rule:function(){x.fillRect(M,y,W-2*M,1);y+=6},
+    thead:function(a,b1,b2,size){font(size,true);var h=Math.round(size*1.9);x.fillRect(M,y,W-2*M,h);x.fillStyle='#fff';
+      x.textAlign='left';mid(a,M+12,y+h/2);x.textAlign='right';mid(b1,W*.62,y+h/2);mid(b2,W-M-12,y+h/2);x.fillStyle='#000';y+=h+6},
+    trow:function(a,b1,b2,size){font(size,false);var ty=y+3;x.textAlign='left';x.fillText(a,M+10,ty);x.textAlign='right';x.fillText(b1,W*.62,ty);x.fillText(b2,W-M-10,ty);y+=size*1.5+6;x.fillRect(M,y-4,W-2*M,1)},
     dots:function(){y+=8;x.fillRect(M,y,W-2*M,2);y+=10},
     qr:function(text){
       var q=qrcode(0,'M');q.addData(text);q.make();var n=q.getModuleCount(),cell=Math.max(2,Math.floor(Math.min(W-2*M-40,190)/n)),size=n*cell,x0=Math.round((W-size)/2);
       y+=6;for(var r=0;r<n;r++)for(var c2=0;c2<n;c2++)if(q.isDark(r,c2))x.fillRect(x0+c2*cell,y+r*cell,cell,cell);
       y+=size+10},
     foot:function(qrText){
-      P.dots();if(qrText)P.qr(qrText);
+      P.ornament();if(qrText)P.qr(qrText);
       P.center('প্রস্তুতের সময়: '+nowStamp(),17);P.center('সহযোগিতায়: SOFTOFly',18,true)},
-    head:function(){
+    head:function(side){
+      if(side){
+        var names=String(s.bname).split(' - '),pad=16,lh=0,lw=0;
+        if(logo){lh=Math.min(84,logo.height);lw=logo.width*lh/logo.height;if(lw>W*.26){lw=W*.26;lh=logo.height*lw/logo.width}}
+        var cellL=logo?lw+2*pad:0,bw=W-2*M,avail=bw-cellL-2*pad,fs=30,tw=0;
+        do{font(fs,true);tw=0;names.forEach(function(n){tw=Math.max(tw,x.measureText(n).width)});if(tw<=avail)break;fs-=1}while(fs>14);
+        var lineH=fs*1.5,bh=Math.max(lh,names.length*lineH),rh=Math.round(bh+2*pad);
+        x.lineWidth=3;x.strokeRect(M,y+1.5,bw,rh-3);x.lineWidth=1;x.strokeRect(M+6,y+7.5,bw-12,rh-15);
+        if(logo){x.drawImage(logo,M+pad,y+(rh-lh)/2,lw,lh);x.fillRect(M+cellL,y+10,1.5,rh-20)}
+        font(fs,true);x.textAlign='center';var cx=M+cellL+(bw-cellL)/2;
+        names.forEach(function(n,i){mid(n,cx,y+rh/2+(i-(names.length-1)/2)*lineH)});
+        y+=rh+18;
+        P.center(s.address,20);P.center(s.phone&&'মোবাইল: '+s.phone,20);P.center(s.website,20);P.ornament();return;
+      }
       if(logo){var h=Math.min(100,logo.height),w=logo.width*h/logo.height;if(w>W-2*M){w=W-2*M;h=logo.height*w/logo.width}x.drawImage(logo,(W-w)/2,y,w,h);y+=h+8}
       String(s.bname).split(' - ').forEach(function(n){P.center(n,30,true)});
-      P.center(s.address,20);P.center(s.phone&&'মোবাইল: '+s.phone,20);P.center(s.website,20);P.dots();P.dots()},
-    done:function(){y+=40;var out=document.createElement('canvas');out.width=W;out.height=y;
+      P.center(s.address,20);P.center(s.phone&&'মোবাইল: '+s.phone,20);P.center(s.website,20);P.ornament()},
+    done:function(){y+=52;var out=document.createElement('canvas');out.width=W;out.height=y;
       var o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,W,y);o.drawImage(c,0,0);return out}
   };
   return P;
 }
 function drawReceipt(p,logo){
-  var P=painter(logo);P.head();
-  if(p.status==='cancelled')P.center('*** বাতিল রসিদ ***',28,true);
-  P.center('ভাড়ার রসিদ',24,true);
-  P.row('রসিদ নং',p.receiptNo,20);P.row('তারিখ',bn(p.date),20);P.row('ফ্ল্যাট',p.flat,26,true);
-  P.row('নাম',p.name,21);P.row('মোবাইল',p.phone,21);P.row(p.month==='advance'?'ধরন':'ভাড়ার মাস',pMonthLabel(p),21,true);
-  P.dots();
-  CHARGES.forEach(function(k){if(p[k[0]]>0)P.row(k[1],tk(p[k[0]]),22)});
-  if(p.prevDue>0)P.row('আগের বকেয়া',tk(p.prevDue),22);
-  P.dots();
-  P.row('মোট',tk(p.total),24,true);P.row('পরিশোধ',tk(p.paid),28,true);P.row('বাকি',tk(p.due),24,true);
+  var P=painter(logo);P.head(true);
+  if(p.status==='cancelled')P.banner('*** বাতিল রসিদ ***',26);
+  P.banner('ভাড়ার রসিদ',24);
+  P.rowL('রসিদ নং',p.receiptNo,20,true);P.rowL('তারিখ',bn(p.date),20);P.flatBox('ফ্ল্যাট',p.flat,28);
+  P.rowL('নাম',p.name,21);P.rowL('মোবাইল',p.phone,21);P.rowL(p.month==='advance'?'ধরন':'ভাড়ার মাস',pMonthLabel(p),21,true);
+  P.ornament();
+  CHARGES.forEach(function(k){if(p[k[0]]>0)P.rowL(k[1],tk(p[k[0]]),22)});
+  if(p.prevDue>0)P.rowL('আগের বকেয়া',tk(p.prevDue),22);
+  P.rule();
+  P.rowL('মোট',tk(p.total),24,true);P.band('পরিশোধ',tk(p.paid),28);P.rowL('বাকি',tk(p.due),24,true);
   if(p.note)P.center(p.note,20);
-  P.dots();P.center(D.settings.footer,21,true);
+  P.ornament();P.center(D.settings.footer,21,true);
   P.foot(String(D.settings.bname).split(' - ')[0].toUpperCase()+'|FLAT:'+p.flat+'|RCPT:'+p.receiptNo+'|MONTH:'+p.month+'|PAID:'+p.paid+'|DUE:'+p.due);
   return P.done();
 }
@@ -547,16 +725,16 @@ function rentSummary(m){
   return o;
 }
 function drawSummary(m,logo){
-  var r=rentSummary(m),P=painter(logo);P.head();
-  P.center('বাসা ভাড়ার হিসাব',26,true);P.center(mname(m),22,true);P.center('(বিল ও চার্জ বাদে)',18);P.dots();
-  P.cols('ফ্ল্যাট','পেয়েছি','বাকি',20,true);
-  r.rows.forEach(function(f){P.cols(f.flat,tk(f.got),tk(f.due),20)});
-  P.dots();
-  P.row('মোট ভাড়া পেয়েছি',tk(r.got),23,true);
-  P.row('রসিদের বকেয়া',tk(r.due),20);
-  P.row('রসিদ কাটা হয়নি',tk(r.pending),20);
-  P.row('মোট ভাড়া বাকি',tk(r.due+r.pending),23,true);
-  var advT=D.flats.reduce(function(t,f){return t+Number(f.advance||0)},0);if(advT>0){P.dots();P.row('অগ্রিম জমা (মোট)',tk(advT),21,true)}
+  var r=rentSummary(m),P=painter(logo);P.head(true);
+  P.banner('বাসা ভাড়ার হিসাব',24);P.center(mname(m),23,true);P.center('(বিল ও চার্জ বাদে)',18);
+  P.thead('ফ্ল্যাট','পেয়েছি','বাকি',20);
+  r.rows.forEach(function(f){P.trow(f.flat,tk(f.got),tk(f.due),20)});
+  P.ornament();
+  P.band('মোট ভাড়া পেয়েছি',tk(r.got),22);
+  P.rowL('রসিদের বকেয়া',tk(r.due),20);
+  P.rowL('রসিদ কাটা হয়নি',tk(r.pending),20);
+  P.rowL('মোট ভাড়া বাকি',tk(r.due+r.pending),23,true);
+  var advT=D.flats.reduce(function(t,f){return t+Number(f.advance||0)},0);if(advT>0){P.rule();P.rowL('অগ্রিম জমা (মোট)',tk(advT),21,true)}
   if(r.rows.length&&!(r.due+r.pending))P.center('সব ভাড়া আদায় সম্পন্ন',22,true);
   P.foot(D.settings.website?'https://'+String(D.settings.website).replace(/^https?:\/\//,''):'');
   return P.done();
@@ -864,7 +1042,7 @@ function start(){
     call('getData',[],function(d){D=d;go('home')});
   },function(e){
     var L=$('#lock');L.style.display='flex';
-    L.innerHTML='<div class="box"><h1>সংযোগ হয়নি</h1><p class="sub">'+esc(e.message)+'</p>'+(e.detail?'<p class="sub" style="font-size:13px;word-break:break-all">'+esc(e.detail)+'</p>':'')+'<button class="btn" id="retry">আবার চেষ্টা করুন</button><button class="btn" id="clr" style="margin-top:10px;background:#64698a">সংরক্ষিত ফাইল মুছে নতুন করে খুলুন</button></div>';
+    L.innerHTML='<div class="box"><h1>সংযোগ হয়নি</h1><p class="sub">'+esc(e.message)+'</p>'+(e.detail?'<p class="sub" style="font-size:13px;word-break:break-all">'+esc(e.detail)+'</p>':'')+'<button class="btn" id="retry">আবার চেষ্টা করুন</button><button class="btn" id="clr" style="margin-top:10px;background:var(--mut)">সংরক্ষিত ফাইল মুছে নতুন করে খুলুন</button></div>';
     $('#clr').onclick=function(){
       var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
       try{sessionStorage.removeItem('tok');localStorage.removeItem('tok')}catch(e){}
