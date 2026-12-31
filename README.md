@@ -15,21 +15,21 @@ All screenshots use fake demo data.
 
 | Login | Dashboard | Collect rent |
 |---|---|---|
-| ![Login](docs/screenshots/01-login.png) | ![Dashboard](docs/screenshots/02-dashboard.png) | ![Collect rent](docs/screenshots/03-collect-rent.png) |
+| ![Login](docs/screenshots/01-login.jpeg) | ![Dashboard](docs/screenshots/02-dashboard.jpeg) | ![Collect rent](docs/screenshots/03-collect-rent.png) |
 
 | Receipt preview | Monthly report | Notices |
 |---|---|---|
-| ![Receipt preview](docs/screenshots/04-receipt-preview.png) | ![Monthly report](docs/screenshots/05-monthly-report.png) | ![Notices](docs/screenshots/06-notices.png) |
+| ![Receipt preview](docs/screenshots/04-receipt-preview.jpeg) | ![Monthly report](docs/screenshots/05-monthly-report.png) | ![Notices](docs/screenshots/06-notices.png) |
 
 | Settings | Dark mode | Desktop |
 |---|---|---|
-| ![Settings](docs/screenshots/07-settings.png) | ![Dark mode](docs/screenshots/08-dark-mode.png) | ![Desktop](docs/screenshots/09-desktop.png) |
+| ![Settings](docs/screenshots/07-settings.jpeg) | ![Dark mode](docs/screenshots/08-dark-mode.jpeg) | ![Desktop](docs/screenshots/09-desktop.jpeg) |
 
 Thermal receipts (pure black and white, drawn on a canvas):
 
 | 58 mm receipt | 80 mm receipt | Rent summary report (58 mm) |
 |---|---|---|
-| ![58 mm](docs/screenshots/10-receipt-58mm.png) | ![80 mm](docs/screenshots/11-receipt-80mm.png) | ![Summary](docs/screenshots/12-rent-summary-58mm.png) |
+| ![58 mm](docs/screenshots/10-receipt-58mm.jpeg) | ![80 mm](docs/screenshots/11-receipt-80mm.jpeg) | ![Summary](docs/screenshots/12-rent-summary-58mm.jpeg) |
 
 ## Features
 
