@@ -1,6 +1,6 @@
 {
-  "name": "আহাদ টাওয়ার",
-  "short_name": "AhadTower"
+  "name": "আহাদ টাওয়ার",
+  "short_name": "AhadTower",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
