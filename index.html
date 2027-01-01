@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c4745">
 <title>আহাদ টাওয়ার</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="config.js"></script>
 <style>
 :root{--p:#4338ca;--p2:#3730a3;--p3:#6366f1;--soft:#eef0ff;--bg:#f3f5fb;--card:#fff;--ink:#16192c;--mut:#64698a;--line:#e4e7f3;--red:#dc2626;--redbg:#fee9e9;--ok:#15803d;--okbg:#e3f6ea;--amb:#d97706;--ambbg:#fff3dc;--sh:0 2px 10px rgba(30,36,90,.07);--sh2:0 12px 30px rgba(67,56,202,.28);--inp:#fff;--chipbg:#eceef7;--on:#fff;color-scheme:light}
 :root[data-theme=dark]{--bg:#0e1120;--card:#181c33;--ink:#e8eaf6;--mut:#9ba1c4;--line:#2a2f52;--soft:#262b55;--inp:#10132a;--redbg:#3a1a22;--okbg:#14301f;--ambbg:#3a2b12;--red:#f87171;--ok:#4ade80;--amb:#fbbf24;--p:#818cf8;--p3:#6366f1;--chipbg:#252a4b;--on:#0e1120;--sh:0 2px 10px rgba(0,0,0,.35);color-scheme:dark}
@@ -399,7 +404,7 @@ var mem=null;
 function store(x){
   if(x){mem=x;try{localStorage.setItem('rent',JSON.stringify(x))}catch(e){alert('সতর্কতা: এই ব্রাউজারে ডাটা সেভ হচ্ছে না')}}
   if(!mem){try{mem=JSON.parse(localStorage.getItem('rent'))}catch(e){}}
-  var DEF={bname:'Ahad Tower - আহাদ টাওয়ার',address:'দারোগা বাজার মসজিদ রোড, চাটখিল, নোয়াখালী',phone:'+8801715181060',website:'www.ahadgroup.co.bd'};
+  var DEF={bname:'Ahad Tower - আহাদ টাওয়ার',address:'দারোগা বাজার মসজিদ রোড, চাটখিল, নোয়াখালী',phone:'+8801715181060',website:'www.ahadgroup.com.bd'};
   if(mem&&mem.settings.bname==='আমার বাড়ি')Object.assign(mem.settings,DEF);
   if(!mem)mem={flats:'G1,G2,1A,1B,2A,2B,2C,3A,3B,3C,4A,4B,4C,5A,5B,5C,6A,6B,6C,ROOFTOP'.split(',').map(function(n){return{flat:n,name:'',phone:'',rent:0,current:0,gas:0,water:0,parking:0,service:0,due:0,note:''}}),payments:[],settings:{bname:DEF.bname,address:DEF.address,phone:DEF.phone,website:DEF.website,logo:'',footer:'সময়মত ভাড়া পরিশোধ করুন। ধন্যবাদ।',paper:'58'},autoWhatsApp:false};
   return JSON.parse(JSON.stringify(mem));
@@ -665,6 +670,9 @@ function painter(logo){
     flatBox:function(a,v,size){font(size,true);var vw=x.measureText(v).width,bw=Math.max(vw+40,size*2.6),bh=Math.round(size*2);
       x.lineWidth=3;x.strokeRect(W-M-bw,y+1.5,bw,bh-3);x.lineWidth=1;x.strokeRect(W-M-bw+6,y+7.5,bw-12,bh-15);x.textAlign='center';mid(v,W-M-bw/2,y+bh/2);
       font(20,false);x.textAlign='left';mid(a,M,y+bh/2);y+=bh+10},
+    arow:function(a,v,size){font(size,false);var vw=x.measureText(v).width,room=W-2*M-vw-24,t=a;
+      while(t.length>1&&x.measureText(t).width>room)t=t.slice(0,-1);if(t!==a)t=t.slice(0,-1)+'…';
+      x.textAlign='left';x.fillText(t,M+10,y+3);x.textAlign='right';x.fillText(v,W-M-10,y+3);y+=size*1.5+6;x.fillRect(M,y-4,W-2*M,1)},
     rule:function(){x.fillRect(M,y,W-2*M,1);y+=6},
     thead:function(a,b1,b2,size){font(size,true);var h=Math.round(size*1.9);x.fillRect(M,y,W-2*M,h);x.fillStyle='#fff';
       x.textAlign='left';mid(a,M+12,y+h/2);x.textAlign='right';mid(b1,W*.62,y+h/2);mid(b2,W-M-12,y+h/2);x.fillStyle='#000';y+=h+6},
@@ -744,8 +752,19 @@ function drawSummary(m,logo){
   P.rowL('রসিদের বকেয়া',tk(r.due),20);
   P.rowL('রসিদ কাটা হয়নি',tk(r.pending),20);
   P.rowL('মোট ভাড়া বাকি',tk(r.due+r.pending),23,true);
-  var advT=D.flats.reduce(function(t,f){return t+Number(f.advance||0)},0);if(advT>0){P.rule();P.rowL('অগ্রিম জমা (মোট)',tk(advT),21,true)}
   if(r.rows.length&&!(r.due+r.pending))P.center('সব ভাড়া আদায় সম্পন্ন',22,true);
+  P.foot(D.settings.website?'https://'+String(D.settings.website).replace(/^https?:\/\//,''):'');
+  return P.done();
+}
+
+function drawAdvanceList(logo){
+  var P=painter(logo),list=D.flats.filter(function(f){return Number(f.advance)>0}),tot=list.reduce(function(t,f){return t+Number(f.advance)},0);
+  P.head(true);P.banner('অগ্রিম জমার তালিকা',24);
+  var now=new Date();P.center(bn(now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2)),20);
+  P.thead('ফ্ল্যাট ও নাম','','জমা',20);
+  list.forEach(function(f){P.arow(f.flat+'  '+f.name,tk(f.advance),20)});
+  if(!list.length)P.center('এখন কারো অগ্রিম জমা নেই',20);
+  P.ornament();P.band('মোট অগ্রিম জমা',tk(tot),22);
   P.foot(D.settings.website?'https://'+String(D.settings.website).replace(/^https?:\/\//,''):'');
   return P.done();
 }
@@ -885,12 +904,12 @@ function flatState(f,m,pays){
 }
 function home(){
   var m=ym(0),pays=okPays(),s=D.settings;
-  var got=pays.filter(function(p){return p.date.slice(0,7)===ym(0)}).reduce(function(t,p){return t+Number(p.paid)},0);
+  var got=pays.filter(function(p){return p.date.slice(0,7)===ym(0)}).reduce(function(t,p){return t+incomeOf(p)},0),rsH=rentSummary(ym(0)),rentLeft=rsH.due+rsH.pending;
   var due=D.flats.reduce(function(t,f){return t+Number(f.due)},0);
   var occ=D.flats.filter(function(f){return f.name}).length;
   var names=String(s.bname).split(' - ');
   view.innerHTML='<div class="hero"><button class="tg" id="tg" aria-label="থিম">'+ic(isDark()?'sun':'moon')+'</button><div class="top"><div class="logo">'+(s.logo?'<img src="'+esc(s.logo)+'" alt="">':esc(names[0].charAt(0)))+'</div><div><h1>'+names.map(esc).join('<br>')+'</h1><p>'+esc(s.address)+'</p></div></div>'+
-  '<div class="stats"><div class="stat">'+mname(ym(0))+' এ জমা<b>'+tk(got)+'</b></div><div class="stat">মোট বকেয়া<b>'+tk(due)+'</b></div><div class="stat">ভাড়াটিয়া<b>'+bn(occ)+' জন</b></div><div class="stat">খালি ফ্ল্যাট<b>'+bn(D.flats.length-occ)+'টি</b></div></div></div>'+
+  '<div class="stats"><div class="stat">'+mname(ym(0))+' মাসে মোট আয় <b>'+tk(got)+'</b></div><div class="stat">ভাড়া বাকি<b>'+tk(rentLeft)+'</b></div><div class="stat">মোট বকেয়া<b>'+tk(due)+'</b></div><div class="stat">ভাড়াটিয়া<b>'+bn(occ)+' জন</b></div></div></div>'+
   '<div class="search">'+ic('search')+'<input id="q" placeholder="ফ্ল্যাট নাম্বার বা নাম খুঁজুন" value="'+esc(query)+'"></div>'+
   '<div class="tabs">'+[['all','সব'],['due','বকেয়া'],['wait',mname(m).split(' ')[0]+' বাকি'],['paid','পেয়েছি'],['vacant','খালি']].map(function(t){return '<button data-k="'+t[0]+'" class="'+(filter===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+
   '<div class="grid" id="g"></div>'+btnH('','add','plus','নতুন ভাড়াটিয়া যোগ')+btnH('alt','rents','coin','মাসিক ভাড়া ঠিক করুন')+btnH('alt','ord','list','ফ্ল্যাটের ক্রম ঠিক করুন')+'';
@@ -958,7 +977,7 @@ function report(m){
   (advIn>0?'<div class="card"><div class="lbl">এই মাসে অগ্রিম জমা নেওয়া হয়েছে (আয়ে ধরা হয়নি)</div><div class="big" style="font-size:25px">'+tk(advIn)+'</div></div>':'')+
   '<div class="two"><div class="card"><div class="lbl">শুধু বাসা ভাড়া</div><div class="big pos" style="font-size:25px">'+tk(rs.got)+'</div></div><div class="card"><div class="lbl">ভাড়া বাকি</div><div class="big" style="font-size:25px;color:var(--red)">'+tk(rs.due+rs.pending)+'</div></div></div>'+
   btnH('','slip','print','বাসা ভাড়ার হিসাব প্রিন্ট করুন')+
-  '<h2>অগ্রিম জমা</h2><div class="card"><div class="lbl">মোট অগ্রিম</div><div class="big pos" style="font-size:25px">'+tk(D.flats.reduce(function(t,f){return t+Number(f.advance||0)},0))+'</div>'+D.flats.filter(function(f){return f.advance>0}).map(function(f){return '<div class="row"><span><b>'+esc(f.flat)+'</b> '+esc(f.name)+'</span><b class="pos">'+tk(f.advance)+'</b></div>'}).join('')+'</div>'+
+  '<h2>অগ্রিম জমা</h2>'+(D.flats.some(function(f){return f.advance>0})?btnH('alt','advlist','print','অগ্রিম জমার তালিকা প্রিন্ট করুন'):'')+'<div class="card"><div class="lbl">মোট অগ্রিম</div><div class="big pos" style="font-size:25px">'+tk(D.flats.reduce(function(t,f){return t+Number(f.advance||0)},0))+'</div>'+D.flats.filter(function(f){return f.advance>0}).map(function(f){return '<div class="row"><span><b>'+esc(f.flat)+'</b> '+esc(f.name)+'</span><b class="pos">'+tk(f.advance)+'</b></div>'}).join('')+'</div>'+
   '<h2>শেষ ৬ মাসের আয়</h2><div class="card"><div class="bars">'+series.map(function(x){return '<div><em>'+(x[1]?bn(Math.round(x[1]/1000))+'k':'')+'</em><i style="height:'+Math.max(2,Math.round(x[1]/mx*110))+'px"></i><span>'+MONTHS[+x[0].slice(5)-1].slice(0,3)+'</span></div>'}).join('')+'</div></div>'+
   '<h2>বকেয়া ('+bn(dues.length)+' জন) · মোট '+tk(sum(D.flats,'due'))+'</h2><div class="card">'+(dues.map(function(f){return '<div class="row"><div><b>'+esc(f.flat)+'</b> '+esc(f.name)+'<small class="neg">বকেয়া '+tk(f.due)+'</small></div>'+(f.phone?'<a class="btn sm alt" target="_blank" href="'+esc(wa(f.phone,'আসসালামু আলাইকুম '+f.name+'। ফ্ল্যাট '+f.flat+' এর '+tk(f.due)+' বকেয়া আছে। অনুগ্রহ করে পরিশোধ করুন। ধন্যবাদ।\n— '+D.settings.bname))+'">'+ic('msg')+'স্মরণ</a>':'')+'</div>'}).join('')||'কোনো বকেয়া নেই')+'</div>'+
   '<h2>'+mname(rs.rm)+' এর ভাড়ার রসিদ নেই ('+bn(unpaid.length)+')</h2><div class="card">'+(unpaid.map(function(f){return '<div class="row tap" data-f="'+esc(f.flat)+'"><b>'+esc(f.flat)+'</b><span>'+esc(f.name)+'</span><b class="neg">'+tk(f.rent)+'</b></div>'}).join('')||'সবার রসিদ কাটা হয়েছে')+'</div>'+
@@ -966,6 +985,7 @@ function report(m){
   '<h2>ডাটা ব্যাকআপ</h2><div class="card">'+btnH('alt','csv1','dl','সব রসিদ (Excel)')+btnH('alt','csv2','dl','ভাড়াটিয়ার তালিকা (Excel)')+'</div>';
   $('#m').onchange=function(){report(this.value)};
   $('#slip').onclick=function(){showPrintable('ভাড়ার হিসাব — '+mname(m),function(logo){return drawSummary(m,logo)},'rent-'+m)};
+  if($('#advlist'))$('#advlist').onclick=function(){showPrintable('অগ্রিম জমার তালিকা',function(logo){return drawAdvanceList(logo)},'advance-'+ym(0))};
   $('#csv1').onclick=function(){csvDownload('rosid-'+ym(0)+'.csv',[['রসিদ নং','তারিখ','মাস (শেষ)','মাস সংখ্যা','ফ্ল্যাট','নাম','মোবাইল','বাসা ভাড়া','কারেন্ট','গ্যাস','পানি','পার্কিং','সার্ভিস','অন্যান্য','অগ্রিম','আগের বকেয়া','মোট','জমা','বাকি','অবস্থা']].concat(D.payments.map(function(p){return [p.receiptNo,p.date,p.month,p.span||1,p.flat,p.name,p.phone,p.rent,p.current,p.gas,p.water,p.parking,p.service,p.other,p.advance||0,p.prevDue,p.total,p.paid,p.due,p.status]})))};
   $('#csv2').onclick=function(){csvDownload('flats-'+ym(0)+'.csv',[['ফ্ল্যাট','নাম','মোবাইল','ভাড়া','কারেন্ট','গ্যাস','পানি','পার্কিং','সার্ভিস','বকেয়া','নোট']].concat(D.flats.map(function(f){return [f.flat,f.name,f.phone,f.rent,f.current,f.gas,f.water,f.parking,f.service,f.due,f.note]})))};
   view.querySelectorAll('[data-id]').forEach(function(r){r.onclick=function(){receipt(D.payments.filter(function(p){return p.id===r.dataset.id})[0])}});
@@ -1065,5 +1085,6 @@ function start(){
 }
 start();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
